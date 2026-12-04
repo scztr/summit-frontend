@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18251f">
+    <title>Маршрути гори — Summit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body><a class="skip" href="#main">До вмісту</a>
+<div class="topbar"><div class="container topbar-inner">
+    <a href="index.html" class="brand"><span class="peak-mark" aria-hidden="true"></span>Summit</a>
+    <nav aria-label="Головна навігація">
+        <a href="index.html">Каталог</a>
+        <a id="favorites-link" href="profile.html#favorites">Обране</a>
+        <a id="login-link" href="login.html">Увійти</a>
+        <a id="register-link" class="nav-primary" href="register.html">Реєстрація</a>
+        <a id="user-name" href="profile.html" hidden>Профіль</a>
+        <button id="logout-button" class="nav-logout" hidden>Вийти</button>
+    </nav>
+</div></div>
+<main id="main" class="container detail">
+  <a class="back" id="catalog-link" href="index.html">← До каталогу</a>
+  <p id="message" class="notice" role="status">Завантажуємо гору…</p>
+  <article id="mountain" hidden>
+    <div class="summit-intro">
+      <div class="mountain-picture" id="mountain-picture"></div>
+      <div class="summit-text"><div class="facts" id="mountain-meta"></div><h1 id="mountain-name"></h1><p id="mountain-description"></p><a id="summit-view" class="text-link" target="_blank" rel="noopener" hidden>Вид із вершини ↗</a></div>
+    </div>
+    <section class="detail-section" aria-labelledby="weather-title"><div class="section-heading"><h2 id="weather-title">Прогноз на вершині</h2><button id="weather-reload" type="button" class="secondary">Оновити прогноз</button></div><p id="weather-status" class="notice" role="status"></p><div class="weather" id="weather"></div></section>
+    <section class="detail-section" aria-labelledby="routes-title"><div class="section-heading"><h2 id="routes-title">Маршрути</h2></div><p id="routes-status" class="notice" role="status"></p><div id="routes" class="choices" role="group" aria-label="Оберіть маршрут"></div><div id="route-detail" hidden>
+      <h3 id="route-name"></h3><p id="route-info" class="muted"></p><p id="route-note"></p>
+      <h4>Зупинки маршруту</h4><p id="stops-status" class="notice" role="status"></p><ol id="stops" class="stops"></ol>
+      <div class="section-heading offers-heading"><h2>Пропозиції сходжень</h2></div><p id="offers-status" class="notice" role="status"></p><div id="offers" class="offers"></div>
+    </div></section>
+  </article>
+</main><footer><div class="container foot"><a href="index.html" class="brand"><span class="peak-mark" aria-hidden="true"></span>Summit</a><span>Гірські маршрути та сходження</span></div></footer><script src="vendor/jquery.min.js"></script>
+<script src="auth.js"></script>
+<script src="common.js"></script>
+<script src="navigation.js"></script>
+<script src="mountain.js"></script>
+</body>
+</html>
