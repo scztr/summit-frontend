@@ -12,7 +12,7 @@ function logout() {
 }
 
 function redirectToLogin() {
-    const next = window.location.pathname + window.location.search;
+    const next = window.location.pathname + window.location.search + window.location.hash;
     window.location.href = "login.html?next=" + encodeURIComponent(next);
 }
 
@@ -61,7 +61,7 @@ function sendAuthorizedRequest(path, method, data) {
     return $.ajax(options);
 }
 
-async function authRequest(path, method = "GET", data) {
+async function authRequest(path, method = "GET", data, {requireLogin = true} = {}) {
     try {
         return await sendAuthorizedRequest(path, method, data);
     } catch (error) {
@@ -76,7 +76,7 @@ async function authRequest(path, method = "GET", data) {
     } catch (error) {
         if (error.status === 400 || error.status === 401) {
             clearTokens();
-            redirectToLogin();
+            if (requireLogin) redirectToLogin();
         }
 
         throw error;
@@ -88,7 +88,7 @@ async function authRequest(path, method = "GET", data) {
     } catch (error) {
         if (error.status === 401) {
             clearTokens();
-            redirectToLogin();
+            if (requireLogin) redirectToLogin();
         }
 
         throw error;

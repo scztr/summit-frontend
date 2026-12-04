@@ -1,42 +1,23 @@
-$("#logout-button").on("click", logout);
+const loginLink = byId("login-link");
+const registerLink = byId("register-link");
+loginLink.href = accountLink("login.html");
+registerLink.href = accountLink("register.html");
+byId("logout-button").addEventListener("click", logout);
 
-function showUser(user) {
-    $("#login-link").prop("hidden", true);
-    $("#register-link").prop("hidden", true);
-    $("#user-name").text(user.first_name || user.username);
-    $("#logout-button").prop("hidden", false);
+function showAccount(active) {
+    loginLink.hidden = active;
+    registerLink.hidden = active;
+    byId("user-name").hidden = !active;
+    byId("logout-button").hidden = !active;
 }
 
-async function loadNavigation() {
-    const access = localStorage.getItem("access_token");
-    const refresh = localStorage.getItem("refresh_token");
-
-    if (!access && !refresh) {
-        return;
-    }
-
-    try {
-        const user = await sendAuthorizedRequest("/users/me", "GET");
-        showUser(user);
-        return;
-    } catch (error) {
-        if (error.status !== 401) {
-            $("#auth-message").text("Не вдалося перевірити вхід.");
-            return;
-        }
-    }
-
-    try {
-        await refreshAccessToken();
-        const user = await sendAuthorizedRequest("/users/me", "GET");
-        showUser(user);
-    } catch (error) {
-        if (error.status === 400 || error.status === 401) {
-            clearTokens();
-        } else {
-            $("#auth-message").text("Не вдалося перевірити вхід.");
-        }
-    }
+showAccount(sessionExists());
+if (sessionExists() && !/\/(login|profile)\.html$/.test(location.pathname)) {
+    authRequest("/users/me", "GET", undefined, {requireLogin:false})
+        .then(user => { byId("user-name").textContent = user.first_name || user.username; })
+        .catch(() => showAccount(sessionExists()));
 }
-
-loadNavigation();
+window.addEventListener("storage", event => {
+    if (event.key === "refresh_token" || event.key === null) location.reload();
+    else if (event.key === "access_token") showAccount(sessionExists());
+});

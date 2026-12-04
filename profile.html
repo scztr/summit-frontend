@@ -1,30 +1,32 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18251f">
+    <title>Мій профіль — Summit</title>
     <link rel="stylesheet" href="style.css">
-    <title>Профіль — Summit</title>
 </head>
-<body>
-    <nav>
+<body><a class="skip" href="#main">До вмісту</a>
+<div class="topbar"><div class="container topbar-inner">
+    <a href="index.html" class="brand"><span class="peak-mark" aria-hidden="true"></span>Summit</a>
+    <nav aria-label="Головна навігація">
         <a href="index.html">Каталог</a>
-        <span id="user-name"></span>
-        <button id="logout-button" type="button" hidden>Вийти</button>
+        <a id="favorites-link" href="profile.html#favorites">Обране</a>
+        <a id="login-link" href="login.html">Увійти</a>
+        <a id="register-link" class="nav-primary" href="register.html">Реєстрація</a>
+        <a id="user-name" href="profile.html" hidden>Профіль</a>
+        <button id="logout-button" class="nav-logout" hidden>Вийти</button>
     </nav>
-
-    <h1>Мій профіль</h1>
-    <p id="message" role="status">Завантаження...</p>
-
-    <div id="profile" hidden>
-        <p>Ім’я користувача: <span id="username"></span></p>
-        <p>Ім’я: <span id="first-name"></span></p>
-        <p>Прізвище: <span id="last-name"></span></p>
-        <p>Email: <span id="email"></span></p>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="auth.js"></script>
-    <script src="profile.js"></script>
+</div></div>
+<main id="main" class="container detail"><a class="back" href="index.html">← До каталогу</a>
+<h1>Мій профіль</h1><p class="notice" id="message" role="status"></p>
+<section id="profile" class="profile-box" hidden><dl id="profile-fields" class="data-list"></dl></section>
+<section class="detail-section" id="favorites"><div class="section-heading"><h2>Обрані сходження</h2><button type="button" class="secondary" id="reload-favorites">Оновити</button></div>
+<p class="notice" id="favorite-status" role="status"></p><div id="saved-trips" class="offers"></div></section></main><footer><div class="container foot"><a href="index.html" class="brand"><span class="peak-mark" aria-hidden="true"></span>Summit</a><span>Гірські маршрути та сходження</span></div></footer><script src="vendor/jquery.min.js"></script>
+<script src="auth.js"></script>
+<script src="common.js"></script>
+<script src="navigation.js"></script>
+<script src="profile.js"></script>
 </body>
 </html>

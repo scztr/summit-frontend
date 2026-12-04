@@ -1,51 +1,37 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18251f">
     <title>Реєстрація — Summit</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <nav>
+<body><a class="skip" href="#main">До вмісту</a>
+<div class="topbar"><div class="container topbar-inner">
+    <a href="index.html" class="brand"><span class="peak-mark" aria-hidden="true"></span>Summit</a>
+    <nav aria-label="Головна навігація">
         <a href="index.html">Каталог</a>
-        <a href="login.html">Вхід</a>
+        <a id="favorites-link" href="profile.html#favorites">Обране</a>
+        <a id="login-link" href="login.html">Увійти</a>
+        <a id="register-link" class="nav-primary" href="register.html">Реєстрація</a>
+        <a id="user-name" href="profile.html" hidden>Профіль</a>
+        <button id="logout-button" class="nav-logout" hidden>Вийти</button>
     </nav>
-
-    <h1>Реєстрація</h1>
-
-    <form id="register-form">
-        <p>
-            <label for="username">Ім’я користувача</label>
-            <input id="username" name="username" maxlength="150" required>
-        </p>
-        <p>
-            <label for="first_name">Ім’я</label>
-            <input id="first_name" name="first_name" maxlength="150">
-        </p>
-        <p>
-            <label for="last_name">Прізвище</label>
-            <input id="last_name" name="last_name" maxlength="150">
-        </p>
-        <p>
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" maxlength="254" required>
-        </p>
-        <p>
-            <label for="password">Пароль</label>
-            <input id="password" name="password" type="password"
-                   minlength="8" maxlength="128" required>
-        </p>
-        <p>
-            <label for="confirmation">Повторіть пароль</label>
-            <input id="confirmation" name="confirmation" type="password"
-                   minlength="8" maxlength="128" required>
-        </p>
-        <button type="submit">Зареєструватися</button>
-    </form>
-
-    <div id="message" role="status"></div>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="register.js"></script>
+</div></div>
+<main id="main" class="container form-page"><section class="form-panel"><h1>Реєстрація</h1>
+<form id="register-form">
+<div class="field"><label for="username">Ім’я користувача</label><input id="username" name="username" maxlength="150" autocomplete="username" required aria-describedby="username-error"><small class="field-error" id="username-error" aria-live="polite"></small></div>
+<div class="field"><label for="email">Електронна пошта</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="email-error"><small class="field-error" id="email-error" aria-live="polite"></small></div>
+<div class="form-pair"><div class="field"><label for="first_name">Ім’я</label><input id="first_name" name="first_name" maxlength="150" autocomplete="given-name" aria-describedby="first_name-error"><small class="field-error" id="first_name-error" aria-live="polite"></small></div><div class="field"><label for="last_name">Прізвище</label><input id="last_name" name="last_name" maxlength="150" autocomplete="family-name" aria-describedby="last_name-error"><small class="field-error" id="last_name-error" aria-live="polite"></small></div></div>
+<div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="password-error"><small class="field-error" id="password-error" aria-live="polite"></small></div>
+<div class="field"><label for="confirmation">Повторіть пароль</label><input id="confirmation" name="confirmation" type="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="confirmation-error"><small class="field-error" id="confirmation-error" aria-live="polite"></small></div>
+<button type="submit">Зареєструватися</button></form>
+<p id="message" class="notice" role="status"></p><p class="form-switch">Вже є акаунт? <a id="go-login" href="login.html">Увійти</a></p>
+</section></main><footer><div class="container foot"><a href="index.html" class="brand"><span class="peak-mark" aria-hidden="true"></span>Summit</a><span>Гірські маршрути та сходження</span></div></footer><script src="vendor/jquery.min.js"></script>
+<script src="auth.js"></script>
+<script src="common.js"></script>
+<script src="navigation.js"></script>
+<script src="register.js"></script>
 </body>
 </html>
