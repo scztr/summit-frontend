@@ -120,6 +120,13 @@ function offer(trip) {
         try {
             const response = await authRequest("/trips/" + trip.id + "/book", "POST");
             booked.add(trip.id);
+            if (typeof response === "string") {
+                // Повторний запит може надійти зі вкладки зі старим статусом.
+                const current = await readApi("/trips/" + trip.id).catch(() => null);
+                if (current) trip.status = current.status;
+            } else if (response.trip_status) {
+                trip.status = response.trip_status;
+            }
             notice(status, typeof response === "string" ? "Ви вже записані на це сходження." :
                 "Ви записані. Перевірте підтвердження на пошті, вказаній у профілі.");
         } catch (error) {
